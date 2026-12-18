@@ -31,7 +31,7 @@ function Contacto() {
                     <p className="text-muted">¿Tienes dudas sobre un producto o tu compra? Escríbenos.</p>
                     {enviado && <Alert variant="success" onClose={() => setEnviado(false)} dismissible>¡Gracias! Tu mensaje fue enviado.</Alert>}
                     <Form onSubmit={enviar} noValidate>
-                        <CampoFormulario id="nombre" label="Nombre completo" requerido valor={datos.nombre} onChange={cambiar('nombre')} error={errores.nombre} maxLength={100} />
+                        <CampoFormulario id="nombre" label="Nombre completo" autoComplete="name" requerido valor={datos.nombre} onChange={cambiar('nombre')} error={errores.nombre} maxLength={100} />
                         <CampoFormulario id="correo" label="Correo" tipo="email" opcional valor={datos.correo} onChange={cambiar('correo')} error={errores.correo}
                             ayuda="Dominios permitidos: @duoc.cl, @profesor.duoc.cl, @gmail.com" />
                         <CampoFormulario id="comentario" label="Comentario" as="textarea" rows={4} requerido valor={datos.comentario}

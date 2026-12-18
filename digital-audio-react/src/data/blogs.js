@@ -4,6 +4,10 @@
 import imagenInstrumentos from '../assets/banner-instrumentos.jpg';
 import imagenEstudio from '../assets/banner-estudio.jpg';
 
+// Video embebido del primer artículo. Para cambiarlo: en YouTube, Compartir -> Insertar,
+// y copia aquí la dirección que aparece en src="https://www.youtube.com/embed/...".
+export const VIDEO_BLOG = 'https://www.youtube.com/embed/w81Yj4uWir0';
+
 export const blogs = [
     {
         id: 1,
@@ -16,6 +20,7 @@ export const blogs = [
         resumen: 'Si estás empezando, la elección de tu primera guitarra puede marcar la diferencia entre seguir practicando o dejarla en un rincón. Te explicamos qué mirar antes de comprar.',
         contenido: [
             { tipo: 'p', texto: 'Elegir la primera guitarra es una de las decisiones más emocionantes para cualquier músico. Pero con tantas opciones en el mercado, es fácil sentirse perdido. En esta guía te contamos las diferencias principales para que tomes una decisión informada.' },
+            { tipo: 'video', titulo: 'Video: cómo afinar tu guitarra', url: VIDEO_BLOG },
             { tipo: 'h2', texto: 'Guitarra clásica: ideal para comenzar' },
             { tipo: 'p', texto: 'Las guitarras clásicas usan cuerdas de nylon, que son más suaves para los dedos. Son perfectas para niños y para quienes quieren aprender música folclórica, bossa nova o clásica. Su mástil es más ancho, lo que ayuda a separar bien los dedos.' },
             { tipo: 'h2', texto: 'Guitarra acústica: para cantar y acompañar' },

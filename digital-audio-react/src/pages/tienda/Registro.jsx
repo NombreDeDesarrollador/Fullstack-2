@@ -7,7 +7,7 @@ import SelectRegionComuna from '../../components/comunes/SelectRegionComuna';
 import { validarUsuario, esValido, limpiarRun } from '../../utils/validaciones';
 import { useAuth } from '../../context/AuthContext';
 
-const vacio = { run: '', nombre: '', apellidos: '', correo: '', correo2: '', clave: '', clave2: '', telefono: '', region: '', comuna: '', direccion: '' };
+const vacio = { run: '', nombre: '', apellidos: '', correo: '', correo2: '', clave: '', clave2: '', telefono: '', region: '', comuna: '', direccion: '', fechaNacimiento: '' };
 
 function Registro() {
     const navigate = useNavigate();
@@ -54,8 +54,9 @@ function Registro() {
                             <Col md={6}><CampoFormulario id="apellidos" label="Apellidos" requerido valor={datos.apellidos} onChange={v => cambiar('apellidos', v)} error={errores.apellidos} /></Col>
                             <Col md={6}><CampoFormulario id="correo" label="Correo" tipo="email" requerido valor={datos.correo} onChange={v => cambiar('correo', v)} error={errores.correo} /></Col>
                             <Col md={6}><CampoFormulario id="correo2" label="Confirmar correo" tipo="email" requerido valor={datos.correo2} onChange={v => cambiar('correo2', v)} error={errores.correo2} /></Col>
-                            <Col md={6}><CampoFormulario id="clave" label="Contraseña" tipo="password" requerido valor={datos.clave} onChange={v => cambiar('clave', v)} error={errores.clave} ayuda="Entre 4 y 10 caracteres" /></Col>
+                            <Col md={6}><CampoFormulario id="clave" label="Contraseña" tipo="password" autoComplete="new-password" requerido valor={datos.clave} onChange={v => cambiar('clave', v)} error={errores.clave} ayuda="Entre 4 y 10 caracteres" /></Col>
                             <Col md={6}><CampoFormulario id="clave2" label="Confirmar contraseña" tipo="password" requerido valor={datos.clave2} onChange={v => cambiar('clave2', v)} error={errores.clave2} /></Col>
+                            <Col md={6}><CampoFormulario id="fechaNacimiento" label="Fecha de nacimiento" tipo="date" opcional valor={datos.fechaNacimiento} onChange={v => cambiar('fechaNacimiento', v)} error={errores.fechaNacimiento} /></Col>
                         </Row>
                         <SelectRegionComuna region={datos.region} comuna={datos.comuna} onChange={cambiar} errores={errores} />
                         <CampoFormulario id="direccion" label="Dirección" requerido valor={datos.direccion} onChange={v => cambiar('direccion', v)} error={errores.direccion} />

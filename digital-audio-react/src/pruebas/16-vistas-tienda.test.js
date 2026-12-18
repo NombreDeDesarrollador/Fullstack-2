@@ -140,7 +140,7 @@ describe('Vistas de la tienda', () => {
         });
 
         it('un cliente sin compras ve el enlace al catálogo', () => {
-            abrir({ ...clienteDemo, correo: 'nuevo@gmail.com' });
+            abrir({ ...clienteDemo, run: '11111111', correo: 'nuevo@gmail.com' });
             expect(screen.getByText(/Aún no tienes compras/)).toBeTruthy();
         });
 

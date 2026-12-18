@@ -6,7 +6,7 @@ import CampoFormulario from '../../components/comunes/CampoFormulario';
 import EstadoBadge from '../../components/comunes/EstadoBadge';
 import EstadoEnvioBadge from '../../components/comunes/EstadoEnvioBadge';
 import { useAuth } from '../../context/AuthContext';
-import { ordenesPorCorreo, cantidadUnidades } from '../../services/ordenesService';
+import { ordenesPorRun, cantidadUnidades } from '../../services/ordenesService';
 import { useDatos } from '../../services/cache';
 import { formatoCLP, formatoFecha } from '../../utils/formato';
 
@@ -27,7 +27,7 @@ function MiCuenta() {
     const [form, setForm] = useState({});
     const [errores, setErrores] = useState({});
     const [aviso, setAviso] = useState('');
-    const compras = ordenesPorCorreo(usuario.correo);
+    const compras = ordenesPorRun(usuario.run); // solo los pedidos de este cliente
     const pagadas = compras.filter(o => o.estado === 'Pagada');
 
     const abrirEdicion = () => {

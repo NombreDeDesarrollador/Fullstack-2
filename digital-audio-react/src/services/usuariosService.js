@@ -13,10 +13,10 @@ export function iniciarSesion(correo, clave) {
 
 // Registro público: el backend siempre asigna el rol Cliente
 export function registrar(datos) {
-    const { run, nombre, apellidos, correo, clave, telefono, region, comuna, direccion } = datos;
+    const { run, nombre, apellidos, correo, clave, telefono, region, comuna, direccion, fechaNacimiento } = datos;
     return api('usuarios', '/auth/registro', {
         method: 'POST', auth: false,
-        body: { run, nombre, apellidos, correo, clave, telefono: telefono || '', region, comuna, direccion }
+        body: { run, nombre, apellidos, correo, clave, telefono: telefono || '', region, comuna, direccion, fechaNacimiento: fechaNacimiento || null }
     });
 }
 
@@ -58,10 +58,11 @@ export function buscarUsuarioPorCorreo(correo) {
 }
 
 function cuerpoUsuario(datos) {
-    const { run, nombre, apellidos, correo, clave, telefono, region, comuna, direccion, tipoUsuario, activo } = datos;
+    const { run, nombre, apellidos, correo, clave, telefono, region, comuna, direccion, tipoUsuario, activo, fechaNacimiento } = datos;
     return {
         run, nombre, apellidos, correo, clave: clave || '', telefono: telefono || '', region, comuna, direccion,
-        tipoUsuario: tipoUsuario || 'Cliente', activo: activo === undefined ? true : activo
+        tipoUsuario: tipoUsuario || 'Cliente', activo: activo === undefined ? true : activo,
+        fechaNacimiento: fechaNacimiento || null // opcional: vacío se envía como null
     };
 }
 

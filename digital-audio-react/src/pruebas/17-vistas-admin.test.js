@@ -169,10 +169,20 @@ describe('Vistas del panel administrativo', () => {
         it('un usuario sin compras muestra el mensaje y uno inexistente avisa', () => {
             prepararDatos(db => db.usuarios.push({ run: '111111111', nombre: 'Sin', apellidos: 'Compras', correo: 'sin@gmail.com', clave: 'abcd', tipoUsuario: 'Cliente', region: '', comuna: '', direccion: '', activo: true }));
             const { unmount } = abrir('111111111');
-            expect(screen.getByText('Este usuario aún no registra compras.')).toBeTruthy();
+            expect(screen.getByText('Este cliente aún no registra compras.')).toBeTruthy();
             unmount();
             abrir('999');
             expect(screen.getByText('El usuario no existe.')).toBeTruthy();
+        });
+
+        it('cada cliente ve solo sus compras y el personal no tiene historial', () => {
+            prepararDatos(db => db.usuarios.push({ run: '203456786', nombre: 'Camila', apellidos: 'Rojas Soto', correo: 'camila.rojas@gmail.com', clave: 'camila1', tipoUsuario: 'Cliente', region: '', comuna: '', direccion: '', activo: true }));
+            const { unmount } = abrir('203456786');
+            expect(screen.getByText('#20260912')).toBeTruthy();
+            expect(screen.queryByText('#20260901')).toBeNull(); // pedido de otro cliente
+            unmount();
+            abrir('172345670');
+            expect(screen.getByText(/no tienen historial/)).toBeTruthy();
         });
     });
 

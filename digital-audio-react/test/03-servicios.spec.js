@@ -5,7 +5,7 @@ import {
     precioFinal, descuentoProducto, productosCriticos, renombrarCategoria, eliminarCategoria, obtenerCategorias,
     buscarProductos, slugCategoria, cargarProductos
 } from '../src/services/productosService';
-import { crearOrden, obtenerOrdenes, ordenesPorCorreo, cargarOrdenes, cambiarEstadoEnvio, eliminarOrden } from '../src/services/ordenesService';
+import { crearOrden, obtenerOrdenes, ordenesPorRun, cargarOrdenes, cargarOrden, cambiarEstadoEnvio, eliminarOrden } from '../src/services/ordenesService';
 import { iniciarSesion, crearUsuario, actualizarUsuario, buscarUsuarioPorRun, cambiarEstadoUsuario } from '../src/services/usuariosService';
 import { iniciarSesionFalsa } from '../src/pruebas/servidorFalso';
 import { adminDemo, clienteDemo, vendedorDemo } from './helpers';
@@ -77,7 +77,20 @@ describe('Servicios conectados a la API REST', () => {
             iniciarSesionFalsa(clienteDemo);
             await cargarOrdenes(clienteDemo);
             expect(fetch.calls.allArgs().some(([url]) => url.endsWith('/pedidos/mios'))).toBe(true);
-            expect(obtenerOrdenes().every(o => o.cliente.correo === clienteDemo.correo)).toBe(true);
+            expect(obtenerOrdenes().length).toBeGreaterThan(0);
+            expect(obtenerOrdenes().every(o => o.cliente.run === clienteDemo.run)).toBe(true);
+        });
+
+        it('el cliente no puede abrir un pedido de otro cliente (403)', async () => {
+            iniciarSesionFalsa(clienteDemo);
+            await expectAsync(cargarOrden(20260912)).toBeRejectedWith(jasmine.objectContaining({ status: 403 }));
+        });
+
+        it('ordenesPorRun devuelve solo los pedidos de ese cliente', async () => {
+            iniciarSesionFalsa(adminDemo);
+            await cargarOrdenes(adminDemo);
+            expect(ordenesPorRun('203456786').map(o => o.numero)).toEqual([20260912]);
+            expect(ordenesPorRun('156782343')).toEqual([]);
         });
 
         it('crea un pedido: el backend calcula el total con el precio de oferta y descuenta stock', async () => {
@@ -89,7 +102,7 @@ describe('Servicios conectados a la API REST', () => {
             });
             expect(orden.estado).toBe('Pagada');
             expect(orden.total).toBe(precioFinal(obtenerProducto('AC001')) * 2); // ignora el precio enviado por el navegador
-            expect(ordenesPorCorreo('CLIENTE@gmail.com')[0].numero).toBe(orden.numero);
+            expect(ordenesPorRun(clienteDemo.run)[0].numero).toBe(orden.numero);
             await cargarProductos();
             expect(obtenerProducto('AC001').stock).toBe(stockAntes - 2);
         });

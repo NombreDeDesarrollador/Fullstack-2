@@ -2,9 +2,13 @@
 import React from 'react';
 import { Card } from 'react-bootstrap';
 
+// '2001-05-20' -> '20-05-2001' (sin pasar por Date para no correr el día por la zona horaria)
+const formatoFechaCorta = iso => iso.split('-').reverse().join('-');
+
 function FichaUsuario({ usuario, acciones }) {
     const filas = [
         ['Correo', usuario.correo], ['RUN', usuario.run], ['Teléfono', usuario.telefono],
+        ['Nacimiento', usuario.fechaNacimiento ? formatoFechaCorta(usuario.fechaNacimiento) : ''],
         ['Dirección', [usuario.direccion, usuario.comuna, usuario.region].filter(Boolean).join(', ')]
     ];
     return (

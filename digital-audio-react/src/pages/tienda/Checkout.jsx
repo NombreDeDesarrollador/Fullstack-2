@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import CampoFormulario from '../../components/comunes/CampoFormulario';
 import SelectRegionComuna from '../../components/comunes/SelectRegionComuna';
 import ResumenOrden from '../../components/comunes/ResumenOrden';
+import MapaTienda from '../../components/comunes/MapaTienda';
 import { useCarrito } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { validarCheckout, esValido } from '../../utils/validaciones';
@@ -119,12 +120,13 @@ function Checkout() {
                                     className="border rounded-3 px-5 py-2 bg-light" />
                             ))}
                         </div>
-                        {esRetiro ? (
+                        {esRetiro ? (<>
                             <Alert variant="info" className="small">
                                 <i className="bi bi-shop me-1"></i>Retira tu pedido en nuestra tienda: <strong>Av. Libertad 123, Viña del Mar</strong>.
                                 Te avisaremos cuando esté listo.
                             </Alert>
-                        ) : (<>
+                            <div className="mb-3"><MapaTienda alto={240} /></div>
+                        </>) : (<>
                         <Row>
                             <Col md={6}><CampoFormulario id="calle" label="Calle" requerido valor={datos.calle} onChange={v => cambiar('calle', v)} error={errores.calle} placeholder="Ej: Los Crisantemos 123" /></Col>
                             <Col md={6}><CampoFormulario id="departamento" label="Departamento" opcional valor={datos.departamento} onChange={v => cambiar('departamento', v)} placeholder="Ej: 603" /></Col>

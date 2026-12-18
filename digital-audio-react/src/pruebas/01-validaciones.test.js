@@ -48,6 +48,12 @@ describe('Validaciones de formularios', () => {
         it('exige región y comuna', () => {
             expect(validarUsuario({ ...base, comuna: '' }).region).toBe('Selecciona región y comuna.');
         });
+
+        it('la fecha de nacimiento es opcional, pero no puede ser futura', () => {
+            expect(validarUsuario(base).fechaNacimiento).toBeUndefined();
+            expect(validarUsuario({ ...base, fechaNacimiento: '2001-05-20' }).fechaNacimiento).toBeUndefined();
+            expect(validarUsuario({ ...base, fechaNacimiento: '2999-01-01' }).fechaNacimiento).toBe('La fecha de nacimiento debe ser anterior a hoy.');
+        });
     });
 
     describe('validarProducto() y validarCheckout()', () => {

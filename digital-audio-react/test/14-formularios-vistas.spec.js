@@ -69,6 +69,7 @@ describe('Registro', () => {
         const creado = datosServidor().usuarios.find(u => u.run === '19011029K');
         expect(creado.tipoUsuario).toBe('Cliente');
         expect(creado.correo2).toBeUndefined(); // no envía los campos de confirmación
+        expect(creado.fechaNacimiento).toBeNull(); // opcional: vacía se envía como null
         expect(JSON.parse(localStorage.getItem('da_sesion')).usuario.run).toBe('19011029K');
         // Redirige a la tienda 1,5 s después del mensaje
         await waitFor(() => expect(screen.getByTestId('ubicacion').textContent).toBe('/'), { timeout: 2500 });

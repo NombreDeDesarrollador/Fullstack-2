@@ -49,7 +49,7 @@ function leerToken(headers) {
 // ---------------------------------------------------------------- formatos de salida
 function publico(u) {
     const { clave, ...resto } = u;
-    return { activo: true, telefono: '', ...resto };
+    return { activo: true, telefono: '', ...resto, fechaNacimiento: resto.fechaNacimiento || '' };
 }
 
 function productoDTO(p) {
@@ -222,7 +222,7 @@ function manejar(servicio, metodo, ruta, body, yo) {
     // ----------------------------- ms-pedidos
     if (servicio === 'pedidos') {
         if (!yo) return error(401, 'Debes iniciar sesión para acceder a este recurso.');
-        if (metodo === 'GET' && ruta === '/pedidos/mios') return ok(db.ordenes.filter(o => o.cliente.correo.toLowerCase() === yo.sub.toLowerCase()));
+        if (metodo === 'GET' && ruta === '/pedidos/mios') return ok(db.ordenes.filter(o => o.cliente.run === yo.run));
         if (metodo === 'GET' && ruta === '/pedidos') return esPersonal ? ok(db.ordenes) : error(403, 'No tienes permisos para acceder a este recurso.');
         if (metodo === 'POST' && ruta === '/pedidos') {
             if (yo.rol !== 'Cliente') return error(403, 'No tienes permisos para acceder a este recurso.');
@@ -249,7 +249,7 @@ function manejar(servicio, metodo, ruta, body, yo) {
             const o = db.ordenes.find(x => String(x.numero) === m[1]);
             if (!o) return error(404, 'Pedido no encontrado.');
             if (metodo === 'GET') {
-                return esPersonal || o.cliente.correo === yo.sub ? ok(o) : error(403, 'No puedes ver pedidos de otros clientes.');
+                return esPersonal || o.cliente.run === yo.run ? ok(o) : error(403, 'No puedes ver pedidos de otros clientes.');
             }
             if (metodo === 'PATCH' && m[2]) {
                 if (!esAdmin) return error(403, 'No tienes permisos para acceder a este recurso.');

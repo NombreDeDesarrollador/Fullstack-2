@@ -43,6 +43,13 @@ npm run test:karma                                # Jasmine + Karma (Chrome Head
 | Rol           | Correo            | Clave    | Accede a |
 |---------------|-------------------|----------|----------|
 | Cliente       | cliente@gmail.com | cliente1 | Tienda, Mi cuenta (perfil y compras) |
+| Cliente       | camila.rojas@gmail.com | camila1 | Otra clienta con sus propias compras |
+
+Cada cliente ve **solo sus pedidos**: el backend filtra por el RUN del token y responde 403 si se pide una boleta ajena.
+En el panel, el detalle de un usuario muestra únicamente el historial de ese cliente.
+
+**Mapa:** Nosotros y el checkout (retiro en tienda) muestran un mapa Leaflet + OpenStreetMap con la tienda
+(también punto de retiro) y el botón "Cómo llegar", que abre la ruta en Google Maps.
 | Vendedor      | vendedor@duoc.cl  | venta1   | Panel de solo lectura: Dashboard, Órdenes y Productos (lista y detalle), Perfil |
 | Administrador | admin@duoc.cl     | admin1   | Panel completo |
 

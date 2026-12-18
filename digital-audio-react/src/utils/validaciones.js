@@ -94,6 +94,10 @@ export function validarUsuario(datos, opciones = {}) {
 
     if (!datos.region || !datos.comuna) errores.region = 'Selecciona región y comuna.';
 
+    if (datos.fechaNacimiento && !(new Date(datos.fechaNacimiento) < new Date())) {
+        errores.fechaNacimiento = 'La fecha de nacimiento debe ser anterior a hoy.';
+    }
+
     if (!datos.direccion) errores.direccion = 'La dirección es requerida.';
     else if (datos.direccion.length > 300) errores.direccion = 'Máximo 300 caracteres.';
     return errores;

@@ -10,6 +10,18 @@ import { useDatos } from '../../services/cache';
 function BloqueContenido({ bloque }) {
     if (bloque.tipo === 'h2') return <h2 className="fs-4 mt-4 border-start border-4 border-primary ps-2">{bloque.texto}</h2>;
     if (bloque.tipo === 'lista') return <ul>{bloque.items.map(i => <li key={i}>{i}</li>)}</ul>;
+    if (bloque.tipo === 'video') {
+        // Video embebido de YouTube, responsivo con la clase ratio de Bootstrap
+        return (
+            <figure className="my-4">
+                <div className="ratio ratio-16x9 rounded-3 overflow-hidden">
+                    <iframe src={bloque.url} title={bloque.titulo} loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                </div>
+                <figcaption className="small text-muted mt-1">{bloque.titulo}</figcaption>
+            </figure>
+        );
+    }
     return <p>{bloque.texto}</p>;
 }
 

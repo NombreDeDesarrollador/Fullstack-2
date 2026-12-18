@@ -54,10 +54,13 @@ export function buscarOrden(numero) {
     return obtenerOrdenes().find(o => String(o.numero) === String(numero)) || null;
 }
 
-export function ordenesPorCorreo(correo) {
-    const c = String(correo || '').toLowerCase();
+// Pedidos de un cliente. Se filtra por RUN porque identifica al usuario y no cambia
+// (el correo sí se puede editar). Es la misma relación USUARIO -> BOLETA del backend.
+export function ordenesPorRun(run) {
+    const r = String(run || '').toUpperCase();
+    if (!r) return [];
     return obtenerOrdenes()
-        .filter(o => o.cliente.correo.toLowerCase() === c)
+        .filter(o => String(o.cliente.run || '').toUpperCase() === r)
         .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 }
 

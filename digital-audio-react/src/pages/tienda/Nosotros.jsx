@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import bannerEstudio from '../../assets/banner-estudio.jpg';
+import MapaTienda from '../../components/comunes/MapaTienda';
 
 function Nosotros() {
     return (
@@ -18,14 +19,10 @@ function Nosotros() {
             <section className="bg-white rounded-4 shadow-sm p-3 p-md-5">
                 <h2 className="fs-3">Nuestra ubicación</h2>
                 <p>Visítanos para probar tus instrumentos y retirar tus pedidos presencialmente.</p>
-                <div className="ratio ratio-21x9 mb-3 rounded-3 overflow-hidden">
-                    <iframe title="Mapa de la tienda" loading="lazy"
-                        src="https://www.google.com/maps?q=Plaza+Vergara+Viña+del+Mar&output=embed"></iframe>
-                </div>
+                <div className="mb-3"><MapaTienda alto={360} /></div>
                 <Row className="small g-2">
-                    <Col md={4}><i className="bi bi-geo-alt-fill text-primary me-1"></i>Av. Libertad 123, Viña del Mar</Col>
-                    <Col md={4}><i className="bi bi-clock-fill text-primary me-1"></i>Lunes a viernes, 10:00 a 19:00 hrs</Col>
-                    <Col md={4}><i className="bi bi-telephone-fill text-primary me-1"></i>+56 9 1234 5678</Col>
+                    <Col md={6}><i className="bi bi-telephone-fill text-primary me-1"></i>+56 9 1234 5678</Col>
+                    <Col md={6}><i className="bi bi-bag-check-fill text-primary me-1"></i>Retiro de pedidos en la misma tienda</Col>
                 </Row>
             </section>
         </Container>
